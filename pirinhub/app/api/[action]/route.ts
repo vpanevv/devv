@@ -55,7 +55,8 @@ export async function POST(req: NextRequest, { params }: Context) {
   const token = createHash("sha256")
     .update(
       [
-        (process.env.NETLIFY
+        (process.env.RAZLOG_NETLIFY_BUILD === "1" ||
+        process.env.NETLIFY === "true"
           ? req.headers.get("x-nf-client-connection-ip")
           : req.headers.get("x-vercel-forwarded-for")) || "local",
         action,

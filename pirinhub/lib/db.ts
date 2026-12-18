@@ -1,6 +1,6 @@
 import "server-only";
 import { publicWhere, localizeTaxonomy } from "./city";
-import postgres from "postgres";
+import { openDatabase } from "./connection";
 import { cache } from "react";
 import {
   fields,
@@ -14,7 +14,9 @@ export const preview =
   process.env.NODE_ENV === "development" && !process.env.DATABASE_URL;
 export const site = new URL(
   process.env.SITE_URL ||
-    (process.env.NETLIFY && process.env.URL) ||
+    ((process.env.RAZLOG_NETLIFY_BUILD === "1" ||
+      process.env.NETLIFY === "true") &&
+      process.env.URL) ||
     "http://localhost:3000",
 ).origin;
 export type Query = <T = Record<string, string>>(
@@ -55,19 +57,7 @@ async function connect(): Promise<DB> {
         ),
     };
   }
-  if (!process.env.DATABASE_URL)
-    throw Error("Configure DATABASE_URL or run npm run dev for local preview");
-  const sql = postgres(process.env.DATABASE_URL, {
-    prepare: false,
-    max: 4,
-    ssl: process.env.DATABASE_CA
-      ? {
-          ca: process.env.DATABASE_CA.replace(/\\n/g, "\n"),
-          rejectUnauthorized: true,
-        }
-      : "verify-full",
-    idle_timeout: 20,
-  });
+  const sql = openDatabase();
   const wrap =
     (db: Pick<typeof sql, "unsafe">): Query =>
     async (s, a) =>

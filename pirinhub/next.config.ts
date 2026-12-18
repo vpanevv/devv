@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 const config: NextConfig = {
+  // Netlify sets NETLIFY at build time. Carry only the platform flag into functions.
+  env: { RAZLOG_NETLIFY_BUILD: process.env.NETLIFY === "true" ? "1" : "0" },
   devIndicators: false,
   outputFileTracingExcludes: {
     "/*": [
