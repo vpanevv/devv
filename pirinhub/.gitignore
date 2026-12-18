@@ -1,0 +1,11 @@
+.preview/
+.env
+*.tsbuildinfo
+next-env.d.ts
+
+.env*
+!.env.example
+.next/
+.netlify/
+node_modules/
+supabase/.temp/

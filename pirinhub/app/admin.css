@@ -1,0 +1,127 @@
+.filters,
+.profile aside,
+.panel {
+  display: grid;
+  gap: 13px;
+  padding: 22px;
+  font-size: 14px;
+}
+.filters label,
+.panel label {
+  display: block;
+  font-size: 14px;
+  font-weight: 550;
+}
+.filters select,
+textarea,
+.panel :is(input:not([type="checkbox"]), select) {
+  width: 100%;
+  display: block;
+  padding: 10px;
+  border-radius: 7px;
+  border: 1px solid #cbd6d1;
+  background: white;
+  color: var(--ink);
+  font-size: 15px;
+  margin-top: 4px;
+}
+input[type="checkbox"] {
+  accent-color: var(--forest);
+  margin-right: 8px;
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin: 18px 0;
+  padding: 26px;
+}
+.signin {
+  max-width: 400px;
+  margin: 14vh auto;
+}
+.admin {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.admin nav {
+  background: var(--dark);
+  padding: 16px 10px;
+  color: white;
+}
+.admin nav button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.admin nav .current,
+.admin nav button:hover {
+  background: var(--forest);
+  color: var(--lime);
+}
+.admin main {
+  padding: 4vw;
+  width: 100%;
+  max-width: 1300px;
+  min-width: 0;
+}
+.admin.compact {
+  grid-template-columns: 70px minmax(0, 1fr);
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+.tools > * {
+  flex: 1;
+  min-width: 115px;
+}
+.tools .tools {
+  flex: auto;
+}
+.editor {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.editor label:first-letter {
+  text-transform: uppercase;
+}
+.editor small {
+  font-weight: 400;
+}
+.editor select[multiple] {
+  height: 155px;
+}
+.admin [role="alert"] {
+  position: sticky;
+  top: 8px;
+  background: #ffe8df;
+  padding: 14px;
+  color: #7a2918;
+  z-index: 5;
+}
+.admin button:disabled {
+  opacity: 0.5;
+}
+.admin .tools button:not(.btn),
+.admin .line button:hover {
+  text-decoration: underline;
+}
+@media (max-width: 680px) {
+  .admin {
+    display: block !important;
+  }
+  .editor {
+    grid-template-columns: 1fr;
+  }
+  .admin .panel {
+    padding: 15px;
+  }
+}
